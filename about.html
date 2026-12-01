@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>New England University- Mathematics- Dr. Michelle Williams- About</title>
+
+
+  <script>
+      window.MathJax = {
+        options: {
+          enableMenu: true            // right-click context menu
+        },
+        chtml: {
+          displayOverflow: 'linebreak', // display equations wrap instead of overflowing
+          linebreaks: {
+            inline: true,             // allow breaking
+            width: '100%',            // break to fit the container width
+            lineleading: 0.2
+          }
+        }
+      };
+    </script>
+
+
+ <script>
+      // Re-typeset when the width changes (rotation, resizing the window/devtools)
+      (function () {
+        var t, lastW = window.innerWidth;
+        window.addEventListener('resize', function () {
+          clearTimeout(t);
+          t = setTimeout(function () {
+            if (window.innerWidth === lastW || !window.MathJax || !MathJax.startup) return;
+            lastW = window.innerWidth;
+            MathJax.startup.promise = MathJax.startup.promise.then(function () {
+              MathJax.startup.document.state(0);
+              return MathJax.typesetPromise();
+            });
+          }, 150);
+        });
+      })();
+    </script>
+
+    <!-- MathJax 4: automatic line breaking + context menu -->
+    <script id="MathJax-script" async
+            src="https://cdn.jsdelivr.net/npm/mathjax@4/mml-chtml.js"></script>
+			
+
+
+</head>
+<body>
+
+
+<header>
+  <h1 class="am">The Math Lab</h1>
+  <p class="am">Discrete Mathematics
+   Tutorial 3: Permutations</p>
+</header>
+
+<nav aria-label="Main navigation">
+  <button class="nav-toggle" type="button" aria-label="Open navigation menu"
+          aria-expanded="false" aria-controls="main-nav-links">
+    &#9776;
+  </button>
+  <ul class="navLink" id="main-nav-links">
+    <li><a href="index.html">HOME</a></li>
+    <li class="has-sub">
+      <a href="classes" class="sub-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="classes-submenu">Classes</a>
+      <ul class="submenu" id="classes-submenu" hidden>
+        <li><a href="math159-1.html">MATH 159</a></li>
+        <li><a href="math231-1.html">MATH 231</a></li>
+      </ul>
+    </li>
+    <li><a href="research.html">Research</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+
+
+
+  
+  <main>
+  <div class="mathLink">
+      <a href="http://www.NEU.edu"><b>NEU</b></a> <strong>&gt; 
+      <a href="http://www.NEU.edu/math">The Math Lab</a> &gt; 
+      <a href="http://www.NEU.edu/index.html">Dr. Michelle Williams</a>&gt; 
+      <a href="http://www.NEU.edu/about.html">About</a>&gt;
+      &nbsp;<br></div>
+ 
+	
+	<section>
+       <div class="text-content">
+          <h2>The Permutation Formula</h2>
+  </section>
+
+
+  <section>
+       <div class="text-content">
+          <h2>The Permutation Formula</h2>
+  </section>
+
+  
+  <section>
+       <div class="text-content">
+          <h2>The Permutation Formula</h2>
+  </section>
+
+</main>
+
+<footer>
+    <p>Discrete Mathematics • Permutations and Counting Practice</p>
+</footer>
+	
+	
+	<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const navigation = document.querySelector('nav[aria-label="Main navigation"]');
+    const navToggle = navigation ? navigation.querySelector('.nav-toggle') : null;
+
+    if (!navigation || !navToggle) return;
+
+    navToggle.addEventListener('click', function () {
+      const isOpen = navigation.classList.toggle('menu-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+      navToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Close navigation menu' : 'Open navigation menu'
+      );
+      navToggle.innerHTML = isOpen ? '&times;' : '&#9776;';
+    });
+  });
+</script>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var item = document.querySelector('.navLink li.has-sub');
+    if (!item) return;
+    var toggle = item.querySelector('.sub-toggle');
+    var menu = item.querySelector('.submenu');
+
+    function setOpen(open) {
+      item.classList.toggle('sub-open', open);
+      menu.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+    setOpen(false);
+
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      setOpen(!item.classList.contains('sub-open'));
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!item.contains(e.target)) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { setOpen(false); toggle.focus(); }
+    });
+  });
+</script>
+
+
+
+
+
+<script>
+(function () {
+    var nInput = document.getElementById('calc-n');
+    var rInput = document.getElementById('calc-r');
+    var pValue = document.getElementById('calc-p-value');
+    var cValue = document.getElementById('calc-c-value');
+    var errorBox = document.getElementById('calc-error');
+    var resetBtn = document.getElementById('calc-reset');
+
+    function factorial(num) {
+        var result = 1n;
+        for (var i = 2n; i <= num; i++) {
+            result *= i;
+        }
+        return result;
+    }
+
+    function formatBig(num) {
+        var str = num.toString();
+        // Add thousands separators for readability
+        return str.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+    function updateCalculator() {
+        var nRaw = nInput.value.trim();
+        var rRaw = rInput.value.trim();
+
+        errorBox.textContent = '';
+
+        if (nRaw === '' || rRaw === '') {
+            pValue.textContent = '—';
+            cValue.textContent = '—';
+            return;
+        }
+
+        var n = Number(nRaw);
+        var r = Number(rRaw);
+
+        if (!Number.isInteger(n) || !Number.isInteger(r) || n < 0 || r < 0) {
+            errorBox.textContent = 'n and r must be whole numbers that are zero or greater.';
+            pValue.textContent = '—';
+            cValue.textContent = '—';
+            return;
+        }
+
+        if (r > n) {
+            errorBox.textContent = 'r cannot be greater than n.';
+            pValue.textContent = '—';
+            cValue.textContent = '—';
+            return;
+        }
+
+        if (n > 500) {
+            errorBox.textContent = 'Please use a value of n up to 500.';
+            pValue.textContent = '—';
+            cValue.textContent = '—';
+            return;
+        }
+
+        var nBig = BigInt(n);
+        var rBig = BigInt(r);
+
+        var nFact = factorial(nBig);
+        var rFact = factorial(rBig);
+        var nrFact = factorial(nBig - rBig);
+
+        var permutation = nFact / nrFact;
+        var combination = permutation / rFact;
+
+        pValue.textContent = formatBig(permutation);
+        cValue.textContent = formatBig(combination);
+    }
+
+    function resetCalculator() {
+        nInput.value = '';
+        rInput.value = '';
+        pValue.textContent = '—';
+        cValue.textContent = '—';
+        errorBox.textContent = '';
+        nInput.focus();
+    }
+
+    nInput.addEventListener('input', updateCalculator);
+    rInput.addEventListener('input', updateCalculator);
+    resetBtn.addEventListener('click', resetCalculator);
+})();
+</script>
+
+
+  </main>
+
+</body>
+</html>

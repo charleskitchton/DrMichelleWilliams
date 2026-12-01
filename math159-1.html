@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>New England University- Mathematics- Dr Michelle Williams- Math 159- Spherical Trigonometry</title>
+
+<script>
+  window.MathJax = {
+    options: { enableMenu: true },
+    chtml: {
+      displayOverflow: 'linebreak',
+      linebreaks: { inline: true, width: '100%', lineleading: 0.2 }
+    }
+  };
+</script>
+
+<script>
+  // Re-typeset when the width changes (rotation, resizing the window/devtools)
+  (function () {
+    var t, lastW = window.innerWidth;
+    window.addEventListener('resize', function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        if (window.innerWidth === lastW || !window.MathJax || !MathJax.startup) return;
+        lastW = window.innerWidth;
+        MathJax.startup.promise = MathJax.startup.promise.then(function () {
+          MathJax.startup.document.state(0);
+          return MathJax.typesetPromise();
+        });
+      }, 150);
+    });
+  })();
+</script>
+
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/mml-chtml.js"></script>
+
+
+
+
+
+
+
+</head>
+<body>
+
+<header>
+  <h1 class="am">The Math Lab</h1>
+  <p class="am">Trigonometry
+   Tutorial 3: Spherical Trigonometry</p>
+</header>
+
+<nav aria-label="Main navigation">
+  <button class="nav-toggle" type="button" aria-label="Open navigation menu"
+          aria-expanded="false" aria-controls="main-nav-links">
+    &#9776;
+  </button>
+  <ul class="navLink" id="main-nav-links">
+    <li><a href="index.html">HOME</a></li>
+    <li class="has-sub">
+      <a href="classes" class="sub-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="classes-submenu">Classes</a>
+      <ul class="submenu" id="classes-submenu" hidden>
+        <li><a href="math159-1.html">MATH 159</a></li>
+        <li><a href="math231-1.html">MATH 231</a></li>
+      </ul>
+    </li>
+    <li><a href="research.htm">Research</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="mathLink">
+      <a href="http://www.NEU.edu"><b>NEU</b></a> <strong>&gt;
+      <a href="http://www.NEU.edu/math">The Math Lab</a> &gt;
+      <a href="http://www.NEU.edu/index.html">Dr. Michelle Williams</a>&gt;
+      <a href="http://www.NEU.edu/math232">Math 232</a>&gt;</strong>
+      &nbsp;<br></div>
+
+  <section>
+    <div class="text-content">
+      <h2>What is Spherical Trigonometry?</h2>
+      <p><b>Spherical trigonometry</b> studies triangles drawn on the surface of a sphere.
+      Unlike plane triangles, the sides are <b>arcs of great circles</b>, and every side is
+      measured as an angle (the angle the arc subtends at the sphere's center).</p>
+
+      <p>For example, a triangle with vertices at the North Pole and two points on the equator
+      90° apart has <b>three</b> right angles and three 90° sides. Spherical trigonometry is used in
+      navigation, astronomy, and geodesy, wherever distances and directions are measured on a curved surface.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="text-content">
+      <h2>The Spherical Law of Cosines</h2>
+      <p>In a spherical triangle with sides <math><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></math> and
+      opposite angles <math><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi></math>, the third side is given by:</p>
+
+      <math display="block"><mi>cos</mi><mi>c</mi><mo>=</mo><mi>cos</mi><mi>a</mi><mi>cos</mi><mi>b</mi><mo>+</mo><mi>sin</mi><mi>a</mi><mi>sin</mi><mi>b</mi><mi>cos</mi><mi>C</mi></math>
+
+      <p>Where:</p>
+      <ul>
+        <li><math><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></math> = sides, measured as angles at the sphere's center</li>
+        <li><math><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi></math> = angles between the great-circle arcs, opposite sides <math><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></math></li>
+        <li>Arc length = <math><mi>R</mi><mo>&#xd7;</mo><mi>c</mi></math> (with <math><mi>c</mi></math> in radians and <math><mi>R</mi></math> the sphere's radius)</li>
+      </ul>
+
+      <p><strong>Law of Sines:</strong> the sines of the sides are proportional to the sines of the opposite angles:</p>
+
+      <math display="block"><mfrac><mrow><mi>sin</mi><mi>A</mi></mrow><mrow><mi>sin</mi><mi>a</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>sin</mi><mi>B</mi></mrow><mrow><mi>sin</mi><mi>b</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>sin</mi><mi>C</mi></mrow><mrow><mi>sin</mi><mi>c</mi></mrow></mfrac></math>
+    </div>
+  </section>
+
+  <section>
+    <div class="text-content">
+      <h2>Angles and Great-Circle Arcs</h2>
+
+      <p>Because a side is an angle at the center, its length on a sphere of radius
+      <math><mi>R</mi></math> is <math><mi>R</mi><mi>&#x3b8;</mi></math>. On Earth
+      (<math><mi>R</mi><mo>&#x2248;</mo><mn>6371</mn></math> km):</p>
+
+      <table class="responsive-table">
+        <thead>
+          <tr>
+            <th scope="col">Angle</th>
+            <th scope="col">In Radians</th>
+            <th scope="col">Arc Length on Earth</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Angle"><math><msup><mn>1</mn><mo>&#xb0;</mo></msup></math></td>
+            <td data-label="In Radians"><math><mfrac><mi>&#x3c0;</mi><mn>180</mn></mfrac></math></td>
+            <td data-label="Arc Length on Earth">111.2 km</td>
+          </tr>
+          <tr>
+            <td data-label="Angle"><math><msup><mn>30</mn><mo>&#xb0;</mo></msup></math></td>
+            <td data-label="In Radians"><math><mfrac><mi>&#x3c0;</mi><mn>6</mn></mfrac></math></td>
+            <td data-label="Arc Length on Earth">3,335.9 km</td>
+          </tr>
+          <tr>
+            <td data-label="Angle"><math><msup><mn>60</mn><mo>&#xb0;</mo></msup></math></td>
+            <td data-label="In Radians"><math><mfrac><mi>&#x3c0;</mi><mn>3</mn></mfrac></math></td>
+            <td data-label="Arc Length on Earth">6,671.7 km</td>
+          </tr>
+          <tr>
+            <td data-label="Angle"><math><msup><mn>90</mn><mo>&#xb0;</mo></msup></math></td>
+            <td data-label="In Radians"><math><mfrac><mi>&#x3c0;</mi><mn>2</mn></mfrac></math></td>
+            <td data-label="Arc Length on Earth">10,007.5 km</td>
+          </tr>
+          <tr>
+            <td data-label="Angle"><math><msup><mn>180</mn><mo>&#xb0;</mo></msup></math></td>
+            <td data-label="In Radians"><math><mi>&#x3c0;</mi></math></td>
+            <td data-label="Arc Length on Earth">20,015.1 km</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="text-content">
+      <h2>Worked Examples</h2>
+      <h3>Example 1: Finding a Side (Law of Cosines)</h3>
+      <p>A spherical triangle has <math><mi>a</mi><mo>=</mo><msup><mn>90</mn><mo>&#xb0;</mo></msup></math>,
+      <math><mi>b</mi><mo>=</mo><msup><mn>90</mn><mo>&#xb0;</mo></msup></math> and
+      <math><mi>C</mi><mo>=</mo><msup><mn>60</mn><mo>&#xb0;</mo></msup></math>. Find side <math><mi>c</mi></math>.</p>
+
+      <math display="block"><mi>cos</mi><mi>c</mi><mo>=</mo><mn>0</mn><mo>&#xd7;</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>&#xd7;</mo><mn>1</mn><mo>&#xd7;</mo><mi>cos</mi><msup><mn>60</mn><mo>&#xb0;</mo></msup><mo>=</mo><mn>0.5</mn><mo>&#x21d2;</mo><mi>c</mi><mo>=</mo><mn mathvariant="bold">60&#xb0;</mn></math>
+
+      <h3>Example 2: Finding an Angle from Three Sides</h3>
+      <p>Find angle <math><mi>A</mi></math> when <math><mi>a</mi><mo>=</mo><mi>b</mi><mo>=</mo><mi>c</mi><mo>=</mo><msup><mn>90</mn><mo>&#xb0;</mo></msup></math>.</p>
+
+      <math display="block"><mi>cos</mi><mi>A</mi><mo>=</mo><mfrac><mrow><mi>cos</mi><mi>a</mi><mo>-</mo><mi>cos</mi><mi>b</mi><mi>cos</mi><mi>c</mi></mrow><mrow><mi>sin</mi><mi>b</mi><mi>sin</mi><mi>c</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>0</mn><mo>-</mo><mn>0</mn></mrow><mrow><mn>1</mn><mo>&#xd7;</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>0</mn><mo>&#x21d2;</mo><mi>A</mi><mo>=</mo><mn mathvariant="bold">90&#xb0;</mn></math>
+
+      <h3>Example 3: Using the Law of Sines</h3>
+      <p>Given <math><mi>a</mi><mo>=</mo><msup><mn>60</mn><mo>&#xb0;</mo></msup></math>,
+      <math><mi>b</mi><mo>=</mo><msup><mn>30</mn><mo>&#xb0;</mo></msup></math> and
+      <math><mi>A</mi><mo>=</mo><msup><mn>90</mn><mo>&#xb0;</mo></msup></math>, find <math><mi>B</mi></math>.</p>
+
+      <math display="block"><mi>sin</mi><mi>B</mi><mo>=</mo><mfrac><mrow><mi>sin</mi><mi>b</mi><mo>&#xd7;</mo><mi>sin</mi><mi>A</mi></mrow><mrow><mi>sin</mi><mi>a</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>0.5</mn><mo>&#xd7;</mo><mn>1</mn></mrow><mrow><mn>0.8660</mn></mrow></mfrac><mo>&#x2248;</mo><mn>0.5774</mn><mo>&#x21d2;</mo><mi>B</mi><mo>&#x2248;</mo><mn mathvariant="bold">35.26&#xb0;</mn></math>
+    </div>
+  </section>
+
+  <section>
+    <div class="text-content">
+      <h2>Spherical Excess and Area</h2>
+
+      <p>The angles of a spherical triangle always add up to <b>more than</b> 180°. The amount over is the
+      <b>spherical excess</b>:</p>
+
+      <math display="block"><mi>E</mi><mo>=</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo>+</mo><mi>C</mi><mo>-</mo><msup><mn>180</mn><mo>&#xb0;</mo></msup></math>
+
+      <p>On a sphere of radius <math><mi>R</mi></math>, with <math><mi>E</mi></math> in radians:</p>
+
+      <math display="block"><mtext>Area</mtext><mo>=</mo><mi>E</mi><msup><mi>R</mi><mn>2</mn></msup></math>
+    </div>
+  </section>
+
+  <section>
+    <div class="text-content">
+      <h2>Spherical vs. Plane Trigonometry</h2>
+
+      <p>A key distinction is whether the triangle lies on a <b>flat plane</b> or a <b>sphere</b>:</p>
+
+      <table class="responsive-table">
+        <thead>
+          <tr>
+            <th scope="col">Feature</th>
+            <th scope="col">Plane</th>
+            <th scope="col">Spherical</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Feature">Sides are</td>
+            <td data-label="Plane">Straight segments</td>
+            <td data-label="Spherical">Great-circle arcs</td>
+          </tr>
+          <tr>
+            <td data-label="Feature">Law of Cosines</td>
+            <td data-label="Plane"><math><msup><mi>c</mi><mn>2</mn></msup><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>-</mo><mn>2</mn><mi>a</mi><mi>b</mi><mi>cos</mi><mi>C</mi></math></td>
+            <td data-label="Spherical"><math><mi>cos</mi><mi>c</mi><mo>=</mo><mi>cos</mi><mi>a</mi><mi>cos</mi><mi>b</mi><mo>+</mo><mi>sin</mi><mi>a</mi><mi>sin</mi><mi>b</mi><mi>cos</mi><mi>C</mi></math></td>
+          </tr>
+          <tr>
+            <td data-label="Feature">Example</td>
+            <td data-label="Plane">Surveying a flat field</td>
+            <td data-label="Spherical">Flight path between two cities</td>
+          </tr>
+          <tr>
+            <td data-label="Feature">Angle sum</td>
+            <td data-label="Plane"><math><msup><mn>180</mn><mo>&#xb0;</mo></msup></math></td>
+            <td data-label="Spherical">Greater than <math><msup><mn>180</mn><mo>&#xb0;</mo></msup></math></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="text-content">
+      <h2>Visualizing Spherical Triangles</h2>
+      <p>These diagrams show a triangle on a sphere and the difference between a great circle and a small circle. Notice that only great circles give the shortest path between two points.</p>
+
+      <div class="diagram-grid">
+        <div class="diagram-card">
+          <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+            <text x="160" y="24" text-anchor="middle" font-family="Arial" font-size="15" font-weight="bold" fill="#0026d1">A Spherical Triangle</text>
+
+            <!-- sphere -->
+            <circle cx="160" cy="115" r="75" fill="#eef1fa" stroke="#506bb3" stroke-width="2"/>
+            <ellipse cx="160" cy="115" rx="75" ry="22" fill="none" stroke="#98a5d4" stroke-width="1" stroke-dasharray="4 3"/>
+
+            <!-- triangle (arcs bulge outward) -->
+            <path d="M160 65 Q118 105 120 148 Q165 170 205 142 Q205 100 160 65 Z" fill="#98a5d4" fill-opacity="0.55" stroke="#0026d1" stroke-width="2.5" stroke-linejoin="round"/>
+
+            <!-- vertices -->
+            <circle cx="160" cy="65" r="4" fill="#333"/>
+            <circle cx="120" cy="148" r="4" fill="#333"/>
+            <circle cx="205" cy="142" r="4" fill="#333"/>
+            <text x="160" y="58" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#333">A</text>
+            <text x="108" y="156" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#333">B</text>
+            <text x="217" y="150" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#333">C</text>
+
+            <!-- side labels -->
+            <text x="125" y="108" text-anchor="middle" font-family="Arial" font-size="13" font-style="italic" fill="#0026d1">c</text>
+            <text x="198" y="105" text-anchor="middle" font-family="Arial" font-size="13" font-style="italic" fill="#0026d1">b</text>
+            <text x="163" y="167" text-anchor="middle" font-family="Arial" font-size="13" font-style="italic" fill="#0026d1">a</text>
+
+            <text x="160" y="205" text-anchor="middle" font-family="Arial" font-size="13" fill="#333">Sides a, b, c are arcs of great circles</text>
+
+            <line x1="20" y1="220" x2="300" y2="220" stroke="#c7c7c7" stroke-width="1"/>
+            <text x="160" y="235" text-anchor="middle" font-family="Arial" font-size="11" fill="#777">Angles A + B + C &gt; 180° on a sphere</text>
+          </svg>
+          <p class="diagram-caption">Three points joined by great-circle arcs form a spherical triangle. Its angles add up to more than 180°.</p>
+        </div>
+
+        <div class="diagram-card">
+          <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+            <text x="160" y="24" text-anchor="middle" font-family="Arial" font-size="15" font-weight="bold" fill="#0026d1">Great Circle vs. Small Circle</text>
+
+            <circle cx="160" cy="115" r="75" fill="#eef1fa" stroke="#506bb3" stroke-width="2"/>
+
+            <!-- great circle (equator) -->
+            <ellipse cx="160" cy="115" rx="75" ry="22" fill="none" stroke="#0026d1" stroke-width="3"/>
+            <!-- small circle (latitude) -->
+            <ellipse cx="160" cy="85" rx="69" ry="20" fill="none" stroke="#506bb3" stroke-width="2" stroke-dasharray="6 4"/>
+
+            <text x="160" y="148" text-anchor="middle" font-family="Arial" font-size="12" fill="#0026d1">Great circle</text>
+            <text x="160" y="62" text-anchor="middle" font-family="Arial" font-size="12" fill="#506bb3">Small circle</text>
+
+            <text x="160" y="205" text-anchor="middle" font-family="Arial" font-size="13" fill="#333">Great circle: center = sphere's center</text>
+
+            <line x1="20" y1="220" x2="300" y2="220" stroke="#c7c7c7" stroke-width="1"/>
+            <text x="160" y="235" text-anchor="middle" font-family="Arial" font-size="11" fill="#777">Only great-circle arcs are the shortest paths on a sphere</text>
+          </svg>
+          <p class="diagram-caption">The equator is a great circle. A line of latitude away from the equator is a small circle and is not the shortest route between two points.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="text-content">
+      <h2>Spherical Triangle Calculator</h2>
+      <p>
+        Enter the sides <strong>a</strong> and <strong>b</strong> and the included angle <strong>C</strong>, all in degrees.
+        The third side <math><mi>c</mi></math> and its length on Earth update automatically as you type.
+      </p>
+
+      <div class="calc-box">
+        <div class="calc-inputs">
+          <div class="calc-field">
+            <label for="calc-a">a (side, degrees)</label>
+            <input type="number" id="calc-a" min="0" max="180" step="any" placeholder="e.g. 60" inputmode="decimal">
+          </div>
+          <div class="calc-field">
+            <label for="calc-b">b (side, degrees)</label>
+            <input type="number" id="calc-b" min="0" max="180" step="any" placeholder="e.g. 60" inputmode="decimal">
+          </div>
+          <div class="calc-field">
+            <label for="calc-C">C (angle, degrees)</label>
+            <input type="number" id="calc-C" min="0" max="180" step="any" placeholder="e.g. 90" inputmode="decimal">
+          </div>
+          <button type="button" id="calc-reset">Reset</button>
+        </div>
+
+        <div class="calc-results">
+          <div class="calc-result">
+            <span class="calc-label">Third Side c</span>
+            <span class="calc-value" id="calc-c-side">—</span>
+            <span class="calc-sub">cos c = cos a cos b + sin a sin b cos C</span>
+          </div>
+          <div class="calc-result">
+            <span class="calc-label">Distance on Earth</span>
+            <span class="calc-value" id="calc-dist">—</span>
+            <span class="calc-sub">Distance = R × c, with R = 6371 km</span>
+          </div>
+        </div>
+
+        <p class="calc-error" id="calc-error"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="text-content">
+      <h2>Practice Problems</h2>
+
+      <div class="problem">
+        <strong>Problem 1:</strong><br>
+        A spherical triangle has angles 80°, 70° and 60°. Find its spherical excess.
+        <details>
+          <summary>Show Answer</summary>
+          <p><math><mi>E</mi><mo>=</mo><mn>80</mn><mo>+</mo><mn>70</mn><mo>+</mo><mn>60</mn><mo>-</mo><mn>180</mn><mo>=</mo><mn mathvariant="bold">30&#xb0;</mn></math></p>
+        </details>
+      </div>
+
+      <div class="problem">
+        <strong>Problem 2:</strong><br>
+        Find side <math><mi>c</mi></math> when <math><mi>a</mi><mo>=</mo><mi>b</mi><mo>=</mo><msup><mn>90</mn><mo>&#xb0;</mo></msup></math> and <math><mi>C</mi><mo>=</mo><msup><mn>90</mn><mo>&#xb0;</mo></msup></math>.
+        <details>
+          <summary>Show Answer</summary>
+          <p><math><mi>cos</mi><mi>c</mi><mo>=</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>&#xd7;</mo><mn>1</mn><mo>&#xd7;</mo><mn>0</mn><mo>=</mo><mn>0</mn><mo>&#x21d2;</mo><mi>c</mi><mo>=</mo><mn mathvariant="bold">90&#xb0;</mn></math></p>
+        </details>
+      </div>
+
+      <div class="problem">
+        <strong>Problem 3:</strong><br>
+        Find side <math><mi>c</mi></math> when <math><mi>a</mi><mo>=</mo><mi>b</mi><mo>=</mo><msup><mn>60</mn><mo>&#xb0;</mo></msup></math> and <math><mi>C</mi><mo>=</mo><msup><mn>90</mn><mo>&#xb0;</mo></msup></math>.
+        <details>
+          <summary>Show Answer</summary>
+          <p><math><mi>cos</mi><mi>c</mi><mo>=</mo><mn>0.5</mn><mo>&#xd7;</mo><mn>0.5</mn><mo>+</mo><mn>0.866</mn><mo>&#xd7;</mo><mn>0.866</mn><mo>&#xd7;</mo><mn>0</mn><mo>=</mo><mn>0.25</mn><mo>&#x21d2;</mo><mi>c</mi><mo>&#x2248;</mo><mn mathvariant="bold">75.52&#xb0;</mn></math></p>
+        </details>
+      </div>
+
+      <div class="problem">
+        <strong>Problem 4:</strong><br>
+        A triangle on Earth has a spherical excess of 30°. Find its area (use R = 6371 km).
+        <details>
+          <summary>Show Answer</summary>
+          <p><math><mtext>Area</mtext><mo>=</mo><mfrac><mi>&#x3c0;</mi><mn>6</mn></mfrac><mo>&#xd7;</mo><msup><mn>6371</mn><mn>2</mn></msup><mo>&#x2248;</mo><mn mathvariant="bold">2.125&#xd7;10&#x2077;</mn></math> km².</p>
+        </details>
+      </div>
+
+      <div class="problem">
+        <strong>Problem 5:</strong><br>
+        A spherical triangle has three 90° angles. What fraction of the sphere's surface does it cover?
+        <details>
+          <summary>Show Answer</summary>
+          <p><math><mi>E</mi><mo>=</mo><msup><mn>90</mn><mo>&#xb0;</mo></msup><mo>=</mo><mfrac><mi>&#x3c0;</mi><mn>2</mn></mfrac></math>, so the area is <math><mfrac><mi>&#x3c0;</mi><mn>2</mn></mfrac><msup><mi>R</mi><mn>2</mn></msup></math>. The whole sphere has area <math><mn>4</mn><mi>&#x3c0;</mi><msup><mi>R</mi><mn>2</mn></msup></math>, so the triangle covers <math><mn mathvariant="bold"><mfrac><mn>1</mn><mn>8</mn></mfrac></mn></math> of the sphere (one octant).</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="text-content">
+      <h2>Challenge Problems</h2>
+      <ol class="challenge">
+        <li>
+          Two points on the equator are 40° apart in longitude. How far apart are they along the equator (R = 6371 km)?<br>
+        </li>
+
+        <li>
+          Can a spherical triangle have angles 50°, 60° and 70°? Explain.<br>
+        </li>
+
+        <li>
+          Evaluate: <math style="font-size: 1.5rem;"><mfrac displaystyle="true"><mrow><mi>cos</mi><mi>a</mi><mo>-</mo><mi>cos</mi><mi>b</mi><mi>cos</mi><mi>c</mi></mrow><mrow><mi>sin</mi><mi>b</mi><mi>sin</mi><mi>c</mi></mrow></mfrac></math> when <math><mi>a</mi><mo>=</mo><mi>b</mi><mo>=</mo><mi>c</mi><mo>=</mo><msup><mn>60</mn><mo>&#xb0;</mo></msup></math><br>
+        </li>
+
+        <li>
+          Is <math><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo>&lt;</mo><msup><mn>360</mn><mo>&#xb0;</mo></msup></math> for every spherical triangle? Explain using the Law of Cosines.<br>
+        </li>
+
+        <li>
+          A triangle has vertices at the North Pole and at two equator points 90° apart in longitude. Find all three sides and all three angles.
+        </li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+    <p>Trigonometry • Spherical Trigonometry and Great-Circle Practice</p>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const navigation = document.querySelector('nav[aria-label="Main navigation"]');
+    const navToggle = navigation ? navigation.querySelector('.nav-toggle') : null;
+
+    if (!navigation || !navToggle) return;
+
+    navToggle.addEventListener('click', function () {
+      const isOpen = navigation.classList.toggle('menu-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+      navToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      navToggle.innerHTML = isOpen ? '&times;' : '&#9776;';
+    });
+  });
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var item = document.querySelector('.navLink li.has-sub');
+    if (!item) return;
+    var toggle = item.querySelector('.sub-toggle');
+    var menu = item.querySelector('.submenu');
+
+    function setOpen(open) {
+      item.classList.toggle('sub-open', open);
+      menu.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+    setOpen(false);
+
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      setOpen(!item.classList.contains('sub-open'));
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!item.contains(e.target)) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { setOpen(false); toggle.focus(); }
+    });
+  });
+</script>
+
+<script>
+(function () {
+    var aInput = document.getElementById('calc-a');
+    var bInput = document.getElementById('calc-b');
+    var cInput = document.getElementById('calc-C');
+    var sideValue = document.getElementById('calc-c-side');
+    var distValue = document.getElementById('calc-dist');
+    var errorBox = document.getElementById('calc-error');
+    var resetBtn = document.getElementById('calc-reset');
+    var EARTH_R = 6371;
+
+    function clear() {
+        sideValue.textContent = '—';
+        distValue.textContent = '—';
+    }
+
+    function updateCalculator() {
+        var raw = [aInput.value.trim(), bInput.value.trim(), cInput.value.trim()];
+        errorBox.textContent = '';
+
+        if (raw.indexOf('') !== -1) { clear(); return; }
+
+        var a = Number(raw[0]), b = Number(raw[1]), C = Number(raw[2]);
+
+        if (!isFinite(a) || !isFinite(b) || !isFinite(C)) {
+            errorBox.textContent = 'a, b and C must be numbers.';
+            clear(); return;
+        }
+
+        if (a <= 0 || b <= 0 || a >= 180 || b >= 180) {
+            errorBox.textContent = 'Sides a and b must be greater than 0° and less than 180°.';
+            clear(); return;
+        }
+
+        if (C <= 0 || C >= 180) {
+            errorBox.textContent = 'Angle C must be greater than 0° and less than 180°.';
+            clear(); return;
+        }
+
+        var rad = Math.PI / 180;
+        var cosC = Math.cos(a * rad) * Math.cos(b * rad) +
+                   Math.sin(a * rad) * Math.sin(b * rad) * Math.cos(C * rad);
+        cosC = Math.max(-1, Math.min(1, cosC));   // guard against rounding error
+
+        var c = Math.acos(cosC) / rad;
+        var dist = EARTH_R * c * rad;
+
+        sideValue.textContent = c.toFixed(2) + '°';
+        distValue.textContent = dist.toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' km';
+    }
+
+    function resetCalculator() {
+        aInput.value = '';
+        bInput.value = '';
+        cInput.value = '';
+        clear();
+        errorBox.textContent = '';
+        aInput.focus();
+    }
+
+    aInput.addEventListener('input', updateCalculator);
+    bInput.addEventListener('input', updateCalculator);
+    cInput.addEventListener('input', updateCalculator);
+    resetBtn.addEventListener('click', resetCalculator);
+})();
+</script>
+
+</body>
+</html>
