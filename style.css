@@ -4,7 +4,7 @@
   .navLink .submenu a { padding: 0 16px; }
   .navLink li.has-sub > a::after { content: " \25BE"; }
   .navLink li.has-sub.sub-open > a::after { content: " \25B4"; }
-  .navLink li.has-sub.sub-open > a { background: #333; color: #fff; }
+  .navLink li.has-sub.sub-open > a { background: #333; color: #fff; }  
 
   @media (max-width: 1000px) {
     .navLink { right: auto; width: 150px; }
