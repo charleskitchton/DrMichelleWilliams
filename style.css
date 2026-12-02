@@ -625,3 +625,9 @@ body {
   input[type=submit]:hover {
   background-color: #1f47ff;
   }
+
+ .grid-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px; 
+  }
