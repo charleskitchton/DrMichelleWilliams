@@ -366,13 +366,13 @@ body {
     }
 
     .responsive-table th {
-      background-color: #1e293b;
+      background-color: #0026d1;
       color: #ffffff;
       font-weight: 600;
     }
 
     .responsive-table tbody tr:nth-child(even) {
-      background-color: #f8fafc;
+      background-color: #bdc9ff;
     }
 
     /* Mobile Card Layout */
@@ -598,4 +598,30 @@ body {
     list-style: none;
     background: #000;
     box-shadow: 0 4px 8px rgba(0,0,0,0.35);
+  }
+
+/* Form Styles */
+
+  input[type=text], select, textarea {
+    width: 100%;
+    padding: 12px; 
+    border: 1px solid #0026d1;
+    border-radius: 8px;
+    box-sizing: border-box; 
+    margin-top: 6px; 
+    margin-bottom: 16px;
+    resize: vertical;
+  }
+  
+  input[type=submit] {
+    background-color: #0026d1;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  input[type=submit]:hover {
+  background-color: #1f47ff;
   }
