@@ -1,10 +1,14 @@
-.navLink li.has-sub > .submenu[hidden] { display: none !important; }
+  /* Added Styles */
+
+
+
+   .navLink li.has-sub > .submenu[hidden] { display: none !important; }
   .navLink li.has-sub > .submenu:not([hidden]) { display: block; }
   .navLink .submenu li { height: 30px; width: 100%; }
   .navLink .submenu a { padding: 0 16px; }
   .navLink li.has-sub > a::after { content: " \25BE"; }
   .navLink li.has-sub.sub-open > a::after { content: " \25B4"; }
-  .navLink li.has-sub.sub-open > a { background: #333; color: #fff; }  
+  .navLink li.has-sub.sub-open > a { background: #333; color: #fff; }
 
   @media (max-width: 1000px) {
     .navLink { right: auto; width: 150px; }
@@ -23,7 +27,60 @@
     }
     .navLink .submenu a { padding: 0 14px; }
   }
+  
+  
+    /* Form Styles */
 
+  input[type=text], select, textarea {
+    width: 100%;
+    padding: 12px; 
+    border: 1px solid #0026d1;
+    border-radius: 8px;
+    box-sizing: border-box; 
+    margin-top: 6px; 
+    margin-bottom: 16px;
+    resize: vertical;
+  }
+  
+  input[type=submit] {
+    background-color: #0026d1;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  input[type=submit]:hover {
+    background-color: #1f47ff;
+  }
+  
+  .grid-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px; 
+  }
+  
+  .column{
+	display: flex;  
+    align-items: center;  
+    gap: 10px;     
+    background: white;
+    margin-bottom: 20px;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  
+  @media (max-width: 768px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+ 
+ 
+  /* Original Styles */ 
  
 body {
     margin: 0;
@@ -366,13 +423,13 @@ body {
     }
 
     .responsive-table th {
-      background-color: #0026d1;
+      background-color: #1e293b;
       color: #ffffff;
       font-weight: 600;
     }
 
     .responsive-table tbody tr:nth-child(even) {
-      background-color: #bdc9ff;
+      background-color: #f8fafc;
     }
 
     /* Mobile Card Layout */
@@ -599,35 +656,4 @@ body {
     background: #000;
     box-shadow: 0 4px 8px rgba(0,0,0,0.35);
   }
-
-/* Form Styles */
-
-  input[type=text], select, textarea {
-    width: 100%;
-    padding: 12px; 
-    border: 1px solid #0026d1;
-    border-radius: 8px;
-    box-sizing: border-box; 
-    margin-top: 6px; 
-    margin-bottom: 16px;
-    resize: vertical;
-  }
   
-  input[type=submit] {
-    background-color: #0026d1;
-    color: white;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  
-  input[type=submit]:hover {
-  background-color: #1f47ff;
-  }
-
- .grid-container {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 20px; 
-  }
