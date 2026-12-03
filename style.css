@@ -1,7 +1,7 @@
   /* Added Styles */
 
   p {
-    font-weight: 300; /* Light */
+    font-weight: 300;
   }
 
    .navLink li.has-sub > .submenu[hidden] { display: none !important; }
