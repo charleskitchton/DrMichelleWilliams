@@ -4,7 +4,9 @@
 
    .navLink li.has-sub > .submenu[hidden] { display: none !important; }
   .navLink li.has-sub > .submenu:not([hidden]) { display: block; }
-  .navLink .submenu li { height: 30px; width: 100%; }
+  .navLink .submenu li { height: 30px;
+						 background: #1a1a1a; 
+						 width: 100%; }
   .navLink .submenu a { padding: 0 16px; }
   .navLink li.has-sub > a::after { content: " \25BE"; }
   .navLink li.has-sub.sub-open > a::after { content: " \25B4"; }
